@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김비서 - 업무 프로세스</title>
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-tertiary: rgba(255, 255, 255, 0.7);
+      --text-primary: #1a1a1a;
+      --text-secondary: #666666;
+      --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      --card-border: rgba(255, 255, 255, 0.3);
+    }
+
+    html.dark-mode {
+      --bg-primary: #0f0f23;
+      --bg-secondary: #1a1a2e;
+      --bg-tertiary: rgba(255, 255, 255, 0.05);
+      --text-primary: #e0e0e0;
+      --text-secondary: #b0b0b0;
+      --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --card-border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-primary);
+      background-image: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+
+    .header {
+      background: var(--bg-tertiary);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 20px 0;
+      border-bottom: 1px solid var(--card-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--card-shadow);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    html.dark-mode .header h1 {
+      background: linear-gradient(135deg, #6eb3ff 0%, #4a90e2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--card-border);
+    }
+
+    .header a:hover {
+      color: #4a90e2;
+      border-color: rgba(74, 144, 226, 0.4);
+      background: rgba(74, 144, 226, 0.05);
+    }
+
+    .theme-toggle {
+      width: 50px;
+      height: 28px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-circle {
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    html.dark-mode .toggle-circle {
+      transform: translateX(22px);
+      background: #2a2a3e;
+    }
+
+    .nav-tabs {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 6px;
+      padding-top: 14px;
+    }
+
+    .nav-tab {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid transparent;
+      border-bottom: none;
+      transition: all 0.2s ease;
+      background: transparent;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: #4a90e2;
+      background: rgba(74, 144, 226, 0.07);
+      border-color: rgba(74, 144, 226, 0.2);
+    }
+
+    .nav-tab.active {
+      color: #4a90e2;
+      background: var(--bg-secondary);
+      border-color: rgba(74, 144, 226, 0.3);
+      font-weight: 700;
+      position: relative;
+    }
+
+    html.dark-mode .nav-tab.active {
+      background: rgba(74, 144, 226, 0.12);
+    }
+
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #4a90e2;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .nav-divider {
+      border-bottom: 1px solid var(--card-border);
+      margin-top: -1px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+
+    .diagram-card {
+      background: var(--bg-tertiary);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 30px;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      text-align: center;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>🔄 업무 프로세스</h1>
+        <a href="dashboard.html">← 대시보드</a>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="테마 전환">
+        <div class="toggle-circle">☀️</div>
+      </button>
+    </div>
+    <nav class="nav-tabs">
+      <a class="nav-tab" href="dashboard.html">📊 대시보드</a>
+      <a class="nav-tab" href="meeting-result.html">📋 회의록</a>
+      <a class="nav-tab" href="chart.html">📈 매출 현황</a>
+      <span class="nav-tab active">🔄 업무 프로세스</span>
+      <a class="nav-tab" href="report.html">🔍 사이트 분석</a>
+    </nav>
+    <div class="nav-divider"></div>
+  </div>
+
+  <div class="container">
+    <div class="diagram-card">
+      <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" style="min-height: 250px;">
+        <defs>
+          <style>
+            .stage-box {
+              filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+              transition: all 0.3s ease;
+            }
+
+            .stage-box:hover {
+              filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            }
+
+            .stage-box:hover rect {
+              opacity: 0.9;
+            }
+
+            .stage-text {
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+              font-size: 14px;
+              font-weight: 600;
+              text-anchor: middle;
+              dominant-baseline: middle;
+              user-select: none;
+            }
+
+            .stage-number {
+              font-size: 12px;
+              font-weight: 500;
+              opacity: 0.7;
+            }
+
+            .arrow {
+              stroke: #999;
+              stroke-width: 2;
+              fill: none;
+              stroke-linecap: round;
+            }
+
+            .arrow-head {
+              fill: #999;
+            }
+          </style>
+        </defs>
+
+        <!-- 화살표 1: 기획 → 제작 -->
+        <line class="arrow" x1="130" y1="100" x2="170" y2="100"/>
+        <polygon class="arrow-head" points="175,100 165,95 165,105"/>
+
+        <!-- 화살표 2: 제작 → 검토 -->
+        <line class="arrow" x1="270" y1="100" x2="310" y2="100"/>
+        <polygon class="arrow-head" points="315,100 305,95 305,105"/>
+
+        <!-- 화살표 3: 검토 → 배포 -->
+        <line class="arrow" x1="410" y1="100" x2="450" y2="100"/>
+        <polygon class="arrow-head" points="455,100 445,95 445,105"/>
+
+        <!-- 화살표 4: 배포 → 분석 -->
+        <line class="arrow" x1="550" y1="100" x2="590" y2="100"/>
+        <polygon class="arrow-head" points="595,100 585,95 585,105"/>
+
+        <!-- 1단계: 기획 (파스텔 파란색) -->
+        <g class="stage-box" style="cursor: pointer;">
+          <rect x="20" y="60" width="110" height="80" rx="10" ry="10" fill="#ADD8E6" opacity="0.8"/>
+          <text class="stage-text" x="75" y="90">기획</text>
+          <text class="stage-number" x="75" y="115">1단계</text>
+        </g>
+
+        <!-- 2단계: 제작 (파스텔 분홍색) -->
+        <g class="stage-box" style="cursor: pointer;">
+          <rect x="180" y="60" width="110" height="80" rx="10" ry="10" fill="#FFB6C1" opacity="0.8"/>
+          <text class="stage-text" x="235" y="90">제작</text>
+          <text class="stage-number" x="235" y="115">2단계</text>
+        </g>
+
+        <!-- 3단계: 검토 (파스텔 노란색) -->
+        <g class="stage-box" style="cursor: pointer;">
+          <rect x="340" y="60" width="110" height="80" rx="10" ry="10" fill="#FFFFE0" opacity="0.8"/>
+          <text class="stage-text" x="395" y="90">검토</text>
+          <text class="stage-number" x="395" y="115">3단계</text>
+        </g>
+
+        <!-- 4단계: 배포 (파스텔 초록색) -->
+        <g class="stage-box" style="cursor: pointer;">
+          <rect x="500" y="60" width="110" height="80" rx="10" ry="10" fill="#98FB98" opacity="0.8"/>
+          <text class="stage-text" x="555" y="90">배포</text>
+          <text class="stage-number" x="555" y="115">4단계</text>
+        </g>
+
+        <!-- 5단계: 분석 (파스텔 보라색) -->
+        <g class="stage-box" style="cursor: pointer;">
+          <rect x="660" y="60" width="110" height="80" rx="10" ry="10" fill="#DDA0DD" opacity="0.8"/>
+          <text class="stage-text" x="715" y="90">분석</text>
+          <text class="stage-number" x="715" y="115">5단계</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const toggleCircle = themeToggle.querySelector('.toggle-circle');
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    if (savedTheme === 'dark') {
+      html.classList.add('dark-mode');
+      toggleCircle.textContent = '🌙';
+    } else {
+      toggleCircle.textContent = '☀️';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark-mode');
+      const isDark = html.classList.contains('dark-mode');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      toggleCircle.textContent = isDark ? '🌙' : '☀️';
+    });
+
+    // 마우스 호버 효과
+    const stageBoxes = document.querySelectorAll('.stage-box');
+    stageBoxes.forEach((box, index) => {
+      box.addEventListener('mouseover', function() {
+        this.style.opacity = '1';
+      });
+      box.addEventListener('mouseout', function() {
+        this.style.opacity = '1';
+      });
+      box.addEventListener('click', function() {
+        const stages = ['기획', '제작', '검토', '배포', '분석'];
+        alert(`${stages[index]} 단계를 선택했습니다.`);
+      });
+    });
+  </script>
+</body>
+</html>

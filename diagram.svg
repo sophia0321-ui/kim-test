@@ -1,0 +1,115 @@
+<svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" width="800" height="200">
+  <defs>
+    <style>
+      .stage-box {
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        transition: all 0.3s ease;
+      }
+
+      .stage-box:hover {
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+      }
+
+      .stage-box:hover rect {
+        opacity: 0.9;
+      }
+
+      .stage-text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        text-anchor: middle;
+        dominant-baseline: middle;
+        user-select: none;
+      }
+
+      .stage-number {
+        font-size: 12px;
+        font-weight: 500;
+        opacity: 0.7;
+      }
+
+      .arrow {
+        stroke: #999;
+        stroke-width: 2;
+        fill: none;
+        stroke-linecap: round;
+      }
+
+      .arrow-head {
+        fill: #999;
+      }
+    </style>
+  </defs>
+
+  <!-- 화살표 1: 기획 → 제작 -->
+  <line class="arrow" x1="130" y1="100" x2="170" y2="100"/>
+  <polygon class="arrow-head" points="175,100 165,95 165,105"/>
+
+  <!-- 화살표 2: 제작 → 검토 -->
+  <line class="arrow" x1="270" y1="100" x2="310" y2="100"/>
+  <polygon class="arrow-head" points="315,100 305,95 305,105"/>
+
+  <!-- 화살표 3: 검토 → 배포 -->
+  <line class="arrow" x1="410" y1="100" x2="450" y2="100"/>
+  <polygon class="arrow-head" points="455,100 445,95 445,105"/>
+
+  <!-- 화살표 4: 배포 → 분석 -->
+  <line class="arrow" x1="550" y1="100" x2="590" y2="100"/>
+  <polygon class="arrow-head" points="595,100 585,95 585,105"/>
+
+  <!-- 1단계: 기획 (파스텔 파란색) -->
+  <g class="stage-box" style="cursor: pointer;">
+    <rect x="20" y="60" width="110" height="80" rx="10" ry="10" fill="#ADD8E6" opacity="0.8"/>
+    <text class="stage-text" x="75" y="90">기획</text>
+    <text class="stage-number" x="75" y="115">1단계</text>
+  </g>
+
+  <!-- 2단계: 제작 (파스텔 분홍색) -->
+  <g class="stage-box" style="cursor: pointer;">
+    <rect x="180" y="60" width="110" height="80" rx="10" ry="10" fill="#FFB6C1" opacity="0.8"/>
+    <text class="stage-text" x="235" y="90">제작</text>
+    <text class="stage-number" x="235" y="115">2단계</text>
+  </g>
+
+  <!-- 3단계: 검토 (파스텔 노란색) -->
+  <g class="stage-box" style="cursor: pointer;">
+    <rect x="340" y="60" width="110" height="80" rx="10" ry="10" fill="#FFFFE0" opacity="0.8"/>
+    <text class="stage-text" x="395" y="90">검토</text>
+    <text class="stage-number" x="395" y="115">3단계</text>
+  </g>
+
+  <!-- 4단계: 배포 (파스텔 초록색) -->
+  <g class="stage-box" style="cursor: pointer;">
+    <rect x="500" y="60" width="110" height="80" rx="10" ry="10" fill="#98FB98" opacity="0.8"/>
+    <text class="stage-text" x="555" y="90">배포</text>
+    <text class="stage-number" x="555" y="115">4단계</text>
+  </g>
+
+  <!-- 5단계: 분석 (파스텔 보라색) -->
+  <g class="stage-box" style="cursor: pointer;">
+    <rect x="660" y="60" width="110" height="80" rx="10" ry="10" fill="#DDA0DD" opacity="0.8"/>
+    <text class="stage-text" x="715" y="90">분석</text>
+    <text class="stage-number" x="715" y="115">5단계</text>
+  </g>
+
+  <!-- 인터랙티브 스크립트 -->
+  <script type="text/javascript">
+    <![CDATA[
+    // 마우스 호버 효과
+    const stageBoxes = document.querySelectorAll('.stage-box');
+    stageBoxes.forEach((box, index) => {
+      box.addEventListener('mouseover', function() {
+        this.style.opacity = '1';
+      });
+      box.addEventListener('mouseout', function() {
+        this.style.opacity = '1';
+      });
+      box.addEventListener('click', function() {
+        const stages = ['기획', '제작', '검토', '배포', '분석'];
+        alert(`${stages[index]} 단계를 선택했습니다.`);
+      });
+    });
+    ]]>
+  </script>
+</svg>
